@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConstruArte - Contato</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Estilo Próprio -->
+  <link rel="stylesheet" href="../css/estilo.css">
+  <style>
+    /* CORES E PADRÃO - IGUAL DEMAIS PÁGINAS */
+    :root {
+      --cor-primaria: #0a4b78;
+      --cor-secundaria: #f7941e;
+      --texto-escuro: #212529;
+      --texto-claro: #ffffff;
+      --fundo-claro: #f8f9fa;
+      --cor-sucesso: #28a745;
+      --cor-destaque: #d63031;
+    }
+
+    .cor-primaria { color: var(--cor-primaria) !important; }
+    .cor-primaria-bg { background-color: var(--cor-primaria) !important; }
+    .cor-secundaria { color: var(--cor-secundaria) !important; }
+    .cor-sucesso { color: var(--cor-sucesso) !important; }
+    .cor-destaque { color: var(--cor-destaque) !important; }
+
+    body {
+      color: var(--texto-escuro) !important;
+      background-color: #ffffff;
+      line-height: 1.7;
+      position: relative;
+      padding-bottom: 50px; /* espaço pro mapa fixo */
+    }
+
+    .text-secondary { color: #495057 !important; }
+
+    /* LOGO - MESMA IDENTIDADE VISUAL */
+    .logo-constrarte {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none !important;
+    }
+
+    .logo-icone {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--cor-secundaria), #ffb347);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: white;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      transform: rotate(-5deg);
+    }
+
+    .logo-texto {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-nome {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: white;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-slogan {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.85);
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    /* CABEÇALHO - PADRÃO DE TODAS AS PÁGINAS */
+    .secao-cabecalho {
+      background: linear-gradient(rgba(10, 75, 120, 0.9), rgba(10, 75, 120, 0.85)), 
+                  url('https://images.unsplash.com/photo-1504307651254-349af309a66c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      color: white;
+      padding: 6rem 0 4rem;
+      margin-top: 56px;
+    }
+
+    /* ESTILOS DA PÁGINA DE CONTATO */
+    .contato-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.8rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      border-left: 4px solid transparent;
+      height: 100%;
+    }
+
+    .contato-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      border-left-color: var(--cor-secundaria);
+    }
+
+    .icone-contato {
+      width: 55px;
+      height: 55px;
+      background: linear-gradient(135deg, rgba(10, 75, 120, 0.1), rgba(247, 148, 30, 0.1));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: var(--cor-secundaria);
+      margin-bottom: 1rem;
+    }
+
+    /* FORMULÁRIO */
+    .formulario-bloco {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      border-top: 4px solid var(--cor-primaria);
+    }
+
+    .form-control {
+      border-radius: 8px;
+      border: 1px solid #ced4da;
+      padding: 0.7rem 1rem;
+      font-size: 0.95rem;
+    }
+
+    .form-control:focus {
+      border-color: var(--cor-secundaria);
+      box-shadow: 0 0 0 0.2rem rgba(247, 148, 30, 0.15);
+    }
+
+    .btn-enviar {
+      background-color: var(--cor-secundaria);
+      color: white;
+      font-weight: 600;
+      padding: 0.8rem 2rem;
+      border-radius: 8px;
+      border: none;
+      transition: all 0.3s ease;
+      width: 100%;
+      font-size: 1rem;
+    }
+
+    .btn-enviar:hover {
+      background-color: #e6851a;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(247, 148, 30, 0.3);
+      color: white;
+    }
+
+    /* ✅ MAPA PEQUENO NO CANTO - AGORA SIM! */
+    .mapa-fixo {
+      position: fixed;
+      bottom: 15px;
+      right: 15px;
+      width: 120px;
+      height: 120px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      z-index: 99;
+      border: 2px solid var(--cor-primaria);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .mapa-fixo:hover {
+      transform: scale(1.05);
+    }
+
+    .mapa-fixo iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .mapa-texto {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10, 75, 120, 0.85);
+      color: white;
+      font-size: 9px;
+      text-align: center;
+      padding: 2px 0;
+      font-weight: bold;
+    }
+
+    .secao-divisoria {
+      background-color: #f0f2f5;
+      border-top: 2px dashed var(--cor-primaria);
+      border-bottom: 2px dashed var(--cor-primaria);
+      padding: 2rem 0;
+      margin: 2rem 0;
+      clear: both;
+    }
+
+    .info-linha {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed #dee2e6;
+    }
+
+    section {
+      position: relative;
+      z-index: 1;
+      clear: both;
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      margin-top: 0 !important;
+      clear: both;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de Navegação - IGUAL A TODAS AS OUTRAS PÁGINAS -->
+  <nav class="navbar navbar-expand-lg navbar-dark cor-primaria-bg fixed-top shadow">
+    <div class="container">
+      <!-- MESMA LOGO DECORATIVA -->
+      <a class="logo-constrarte" href="../index.html">
+        <div class="logo-icone">
+          <i class="fas fa-hard-hat"></i>
+        </div>
+        <div class="logo-texto">
+          <span class="logo-nome">ConstruArte</span>
+          <span class="logo-slogan">ENGENHARIA & ARQUITETURA</span>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link fw-medium" href="../index.html">Início</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-medium" href="sobre.html">Sobre Nós</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-medium" href="produtos.html">Produtos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-medium" href="equipe.html">Equipe</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active fw-medium" href="contato.html">Contato</a>
+          </li>
+        </ul>
+
+        <div class="ms-4 d-flex gap-3">
+          <a href="#" class="text-white fs-5"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-white fs-5"><i class="fab fa-linkedin"></i></a>
+          <a href="#" class="text-white fs-5"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cabeçalho da Página -->
+  <section class="secao-cabecalho text-center">
+    <div class="container">
+      <h1 class="display-5 fw-bold mb-3">Entre em Contato</h1>
+      <p class="lead mx-auto" style="max-width: 800px;">
+        Estamos prontos para atender você! Tire suas dúvidas, solicite orçamentos ou venha nos visitar. Canais diretos com nossa equipe técnica e comercial.
+      </p>
+    </div>
+  </section>
+
+  <!-- SEÇÃO: DADOS DE CONTATO RÁPIDO -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="cor-primaria fw-bold display-6">Nossos Canais de Atendimento</h2>
+        <p class="text-secondary fs-5">Fale conosco da forma que preferir, respondemos rapidamente</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Telefone -->
+        <div class="col-md-4 col-sm-6">
+          <div class="contato-card text-center">
+            <div class="icone-contato mx-auto">
+              <i class="fas fa-phone"></i>
+            </div>
+            <h4 class="cor-primaria fw-bold mb-2">Telefone</h4>
+            <p class="text-secondary mb-2">Atendimento de Segunda a Sexta, das 8h às 18h</p>
+            <p class="fw-bold cor-primaria mb-1">(21) 3333-4567</p>
+            <p class="fw-bold cor-primaria">(21) 3333-8910</p>
+          </div>
+        </div>
+
+        <!-- WhatsApp -->
+        <div class="col-md-4 col-sm-6">
+          <div class="contato-card text-center">
+            <div class="icone-contato mx-auto">
+              <i class="fab fa-whatsapp"></i>
+            </div>
+            <h4 class="cor-primaria fw-bold mb-2">WhatsApp</h4>
+            <p class="text-secondary mb-2">Mensagens, orçamentos e atendimento ágil (24h por mensagem)</p>
+            <p class="fw-bold cor-primaria mb-1">(21) 99999-1234</p>
+            <a href="#" class="btn btn-sm cor-primaria-bg text-white mt-2">Enviar Mensagem</a>
+          </div>
+        </div>
+
+        <!-- E-mail -->
+        <div class="col-md-4 col-sm-6">
+          <div class="contato-card text-center">
+            <div class="icone-contato mx-auto">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <h4 class="cor-primaria fw-bold mb-2">E-mail</h4>
+            <p class="text-secondary mb-2">Envie projetos, dúvidas ou documentos para análise</p>
+            <p class="fw-bold cor-primaria mb-1">contato@construarte.com.br</p>
+            <p class="fw-bold cor-primaria">projetos@construarte.com.br</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO: FORMULÁRIO E LOCALIZAÇÃO -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="row g-5">
+        <!-- FORMULÁRIO DE MENSAGEM -->
+        <div class="col-lg-6">
+          <div class="formulario-bloco">
+            <h3 class="cor-primaria fw-bold mb-4">Envie uma Mensagem</h3>
+            <p class="text-secondary mb-4">Preencha os dados abaixo que retornaremos o contato em até 2 horas úteis.</p>
+            
+            <form>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="nome" class="form-label fw-medium">Nome Completo</label>
+                  <input type="text" class="form-control" id="nome" placeholder="Seu nome" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="telefone" class="form-label fw-medium">Telefone / WhatsApp</label>
+                  <input type="tel" class="form-control" id="telefone" placeholder="(21) 9XXXX-XXXX" required>
+                </div>
+                <div class="col-12">
+                  <label for="email" class="form-label fw-medium">E-mail</label>
+                  <input type="email" class="form-control" id="email" placeholder="seuemail@dominio.com" required>
+                </div>
+                <div class="col-12">
+                  <label for="assunto" class="form-label fw-medium">Assunto</label>
+                  <select class="form-control" id="assunto" required>
+                    <option value="">Selecione...</option>
+                    <option>Orçamento de Projeto</option>
+                    <option>Orçamento de Construção</option>
+                    <option>Compra de Materiais</option>
+                    <option>Dúvida Técnica</option>
+                    <option>Reclamação ou Sugestão</option>
+                    <option>Outro Assunto</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label for="mensagem" class="form-label fw-medium">Sua Mensagem</label>
+                  <textarea class="form-control" id="mensagem" rows="5" placeholder="Escreva aqui detalhes sobre o que precisa..." required></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn-enviar">
+                    <i class="fas fa-paper-plane me-2"></i> Enviar Mensagem
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- LOCALIZAÇÃO E ENDEREÇO - RJ -->
+        <div class="col-lg-6">
+          <h3 class="cor-primaria fw-bold mb-4">Nossa Localização</h3>
+          
+          <div class="contato-card mb-4">
+            <div class="info-linha">
+              <i class="fas fa-map-marker-alt cor-secundaria fs-5"></i>
+              <div>
+                <span class="fw-medium">Endereço:</span><br>
+                <span class="text-secondary">Rio de Janeiro - RJ, Centro, Avenida Rio Branco, 150 - Sala 302 - CEP: 20040-003</span>
+              </div>
+            </div>
+            <div class="info-linha">
+              <i class="fas fa-clock cor-secundaria fs-5"></i>
+              <div>
+                <span class="fw-medium">Horário de Funcionamento:</span><br>
+                <span class="text-secondary">Segunda a Sexta: 8h às 18h | Sábado: 8h às 12h</span>
+              </div>
+            </div>
+            <div class="info-linha">
+              <i class="fas fa-building cor-secundaria fs-5"></i>
+              <div>
+                <span class="fw-medium">CNPJ:</span><br>
+                <span class="text-secondary">00.000.000/0001-00 - ConstruArte Engenharia e Arquitetura LTDA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DECORATIVA -->
+  <section class="secao-divisoria text-center">
+    <div class="container">
+      <h3 class="cor-primaria fw-bold mb-2">Atendimento Personalizado e Próximo de Você</h3>
+      <p class="text-secondary mb-0">Seja por telefone, mensagem ou presencialmente, estamos sempre prontos para ajudar no seu projeto</p>
+    </div>
+  </section>
+
+  <!-- REDES SOCIAIS -->
+  <section class="py-4 bg-light">
+    <div class="container">
+      <div class="row text-center">
+        <div class="col-md-3 col-6 mb-3 mb-md-0">
+          <a href="#" class="d-block text-decoration-none">
+            <i class="fab fa-instagram fa-3x cor-secundaria mb-2"></i>
+            <h5 class="cor-primaria fw-bold">Instagram</h5>
+            <p class="text-secondary mb-0">@construarte.rj</p>
+          </a>
+        </div>
+        <div class="col-md-3 col-6 mb-3 mb-md-0">
+          <a href="#" class="d-block text-decoration-none">
+            <i class="fab fa-linkedin fa-3x cor-secundaria mb-2"></i>
+            <h5 class="cor-primaria fw-bold">LinkedIn</h5>
+            <p class="text-secondary mb-0">/empresa/construarte-rj</p>
+          </a>
+        </div>
+        <div class="col-md-3 col-6">
+          <a href="#" class="d-block text-decoration-none">
+            <i class="fab fa-facebook fa-3x cor-secundaria mb-2"></i>
+            <h5 class="cor-primaria fw-bold">Facebook</h5>
+            <p class="text-secondary mb-0">/construarterj</p>
+          </a>
+        </div>
+        <div class="col-md-3 col-6">
+          <a href="#" class="d-block text-decoration-none">
+            <i class="fab fa-whatsapp fa-3x cor-secundaria mb-2"></i>
+            <h5 class="cor-primaria fw-bold">WhatsApp</h5>
+            <p class="text-secondary mb-0">(21) 99999-1234</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ MAPA PEQUENO NO CANTO INFERIOR DIREITO -->
+  <a href="https://www.google.com/maps/place/Av.+Rio+Branco,+150+-+Centro,+Rio+de+Janeiro+-+RJ,+20040-003" target="_blank" class="mapa-fixo" title="Abrir no Google Maps">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3675.275104747343!2d-43.17649382477165!3d-22.90345837937446!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x997e588a99999999%3A0x7c583a7d4c7e0a7f!2sAv.%20Rio%20Branco%2C%20150%20-%20Centro%2C%20Rio%20de%20Janeiro%20-%20RJ%2C%2020040-003!5e0!3m2!1spt-BR!2sbr!4v1717240000000!5m2!1spt-BR!2sbr" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <div class="mapa-texto">Clique para abrir</div>
+  </a>
+
+  <!-- ✅ RODAPÉ -->
+  <footer class="cor-primaria-bg text-white py-4">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-3 mb-md-0">
+          <h5 class="fw-bold">ConstruArte</h5>
+          <p class="text-white-50">Transformando ideias em espaços reais, com qualidade, segurança, transparência e respeito por cada cliente que confia em nosso trabalho. Há mais de 15 anos construindo sonhos e histórias de sucesso no Rio de Janeiro e região.</p>
+        </div>
+        <div class="col-md-4 mb-3 mb-md-0">
+          <h5 class="fw-bold">Contato</h5>
+          <p class="text-white-50 mb-1">Rio de Janeiro - RJ, Centro, Avenida Rio Branco, 150 - Sala 302</p>
+          <p class="text-white-50 mb-1">(21) 99999-1234 | (21) 3333-4567</p>
+          <p class="text-white-50 mb-1">contato@construarte.com.br</p>
+          <p class="text-white-50">Atendimento: Segunda a Sexta, 8h às 18h</p>
+        </div>
+        <div class="col-md-4">
+          <h5 class="fw-bold">Redes Sociais</h5>
+          <div class="d-flex gap-3 fs-4">
+            <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-white"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="text-white"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="text-white"><i class="fab fa-whatsapp"></i></a>
+          </div>
+          <p class="text-white-50 mt-3">Siga-nos e acompanhe nossas obras e novidades</p>
+        </div>
+      </div>
+      <div class="text-center mt-4 pt-3 border-top border-light">
+        <p class="text-white-50">&copy; 2025 ConstruArte - Todos os direitos reservados | CNPJ: 00.000.000/0001-00</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/script.js"></script>
+</body>
+</html>

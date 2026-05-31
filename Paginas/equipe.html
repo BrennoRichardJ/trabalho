@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConstruArte - Nossa Equipe</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Estilo Próprio -->
+  <link rel="stylesheet" href="../css/estilo.css">
+  <style>
+    /* CORES E PADRÃO - IGUAL DEMAIS PÁGINAS */
+    :root {
+      --cor-primaria: #0a4b78;
+      --cor-secundaria: #f7941e;
+      --texto-escuro: #212529;
+      --texto-claro: #ffffff;
+      --fundo-claro: #f8f9fa;
+      --cor-sucesso: #28a745;
+      --cor-destaque: #d63031;
+    }
+
+    .cor-primaria { color: var(--cor-primaria) !important; }
+    .cor-primaria-bg { background-color: var(--cor-primaria) !important; }
+    .cor-secundaria { color: var(--cor-secundaria) !important; }
+    .cor-sucesso { color: var(--cor-sucesso) !important; }
+    .cor-destaque { color: var(--cor-destaque) !important; }
+
+    body {
+      color: var(--texto-escuro) !important;
+      background-color: #ffffff;
+      line-height: 1.7;
+    }
+
+    .text-secondary { color: #495057 !important; }
+
+    /* LOGO - MESMA IDENTIDADE VISUAL */
+    .logo-constrarte {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none !important;
+    }
+
+    .logo-icone {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--cor-secundaria), #ffb347);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: white;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      transform: rotate(-5deg);
+    }
+
+    .logo-texto {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-nome {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: white;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-slogan {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.85);
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    /* CABEÇALHO - PADRÃO DE TODAS AS PÁGINAS */
+    .secao-cabecalho {
+      background: linear-gradient(rgba(10, 75, 120, 0.9), rgba(10, 75, 120, 0.85)), 
+                  url('https://images.unsplash.com/photo-1504307651254-349af309a66c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      color: white;
+      padding: 6rem 0 4rem;
+      margin-top: 56px;
+    }
+
+    /* ESTILOS DA EQUIPE - ALINHADO COM O RESTO DO SITE */
+    .membro-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      text-align: center;
+      position: relative;
+      transition: all 0.3s ease;
+      border-bottom: 3px solid transparent;
+      height: 100%;
+    }
+
+    .membro-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    /* 🚨 AQUI ESTÃO AS ALTERAÇÕES NOVAS: CORES POR CARGO 🚨 */
+    .card-diretor { border-bottom: 3px solid var(--cor-destaque) !important; background-color: #fff5f5; }
+    .card-gerente { border-bottom: 3px solid #6c5ce7 !important; background-color: #f8f5ff; }
+    .card-supervisor { border-bottom: 3px solid #00b894 !important; background-color: #f4fdfa; }
+    .card-coordenador { border-bottom: 3px solid #fdcb6e !important; background-color: #fffbf0; }
+    .card-especialista { border-bottom: 3px solid #e17055 !important; background-color: #fff9f7; }
+    .card-membro { border-bottom: 3px solid #0984e3 !important; background-color: #f5faff; }
+
+    .status-online {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 12px;
+      height: 12px;
+      background-color: var(--cor-sucesso);
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.2);
+    }
+
+    .membro-foto {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--cor-primaria);
+      margin-bottom: 1rem;
+    }
+
+    /* 🚨 BADGES DE CARGO COM CORES DIFERENCIADAS 🚨 */
+    .cargo-badge {
+      color: white;
+      font-weight: bold;
+      font-size: 0.8rem;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-transform: uppercase;
+    }
+    .cargo-diretor { background-color: var(--cor-destaque); color: white !important; }
+    .cargo-gerente { background-color: #6c5ce7; color: white !important; }
+    .cargo-supervisor { background-color: #00b894; color: white !important; }
+    .cargo-coordenador { background-color: #fdcb6e; color: #2d3436 !important; }
+    .cargo-especialista { background-color: #e17055; color: white !important; }
+    .cargo-membro { background-color: #0984e3; color: white !important; }
+
+    .contato-membro {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e9ecef;
+    }
+
+    .contato-membro small {
+      display: block;
+      color: #495057;
+      margin-bottom: 0.3rem;
+    }
+
+    .secao-divisoria {
+      background-color: #f0f2f5;
+      border-top: 2px dashed var(--cor-primaria);
+      border-bottom: 2px dashed var(--cor-primaria);
+      padding: 2rem 0;
+      margin: 2rem 0;
+    }
+
+    .funcao-bloco {
+      background: white;
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      height: 100%;
+      transition: 0.3s;
+    }
+
+    .funcao-bloco:hover {
+      transform: translateY(-3px);
+    }
+
+    .legenda-hierarquia {
+      background: white;
+      border-radius: 10px;
+      padding: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de Navegação - IGUAL A TODAS AS OUTRAS PÁGINAS -->
+  <nav class="navbar navbar-expand-lg navbar-dark cor-primaria-bg fixed-top shadow">
+    <div class="container">
+      <!-- MESMA LOGO DECORATIVA -->
+      <a class="logo-constrarte" href="../index.html">
+        <div class="logo-icone">
+          <i class="fas fa-hard-hat"></i>
+        </div>
+        <div class="logo-texto">
+          <span class="logo-nome">ConstruArte</span>
+          <span class="logo-slogan">ENGENHARIA & ARQUITETURA</span>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link fw-medium" href="../index.html">Início</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-medium" href="sobre.html">Sobre Nós</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-medium" href="produtos.html">Produtos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active fw-medium" href="equipe.html">Equipe</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-medium" href="contato.html">Contato</a>
+          </li>
+        </ul>
+
+        <div class="ms-4 d-flex gap-3">
+          <a href="#" class="text-white fs-5"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-white fs-5"><i class="fab fa-linkedin"></i></a>
+          <a href="#" class="text-white fs-5"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cabeçalho da Página -->
+  <section class="secao-cabecalho text-center">
+    <div class="container">
+      <h1 class="display-5 fw-bold mb-3">Nossa Equipe</h1>
+      <p class="lead mx-auto" style="max-width: 800px;">
+        Conheça nossos profissionais organizados por hierarquia: da Diretoria até os Membros operacionais. Todos capacitados e alinhados com os valores da ConstruArte.
+      </p>
+    </div>
+  </section>
+
+  <!-- LEGENDA DA HIERARQUIA - NOVO ITEM VISUAL -->
+  <section class="py-3 bg-light">
+    <div class="container">
+      <div class="legenda-hierarquia d-flex flex-wrap gap-3 justify-content-center">
+        <span class="cargo-badge cargo-diretor mb-0">DIRETOR</span>
+        <span class="cargo-badge cargo-gerente mb-0">GERENTE</span>
+        <span class="cargo-badge cargo-supervisor mb-0">SUPERVISOR</span>
+        <span class="cargo-badge cargo-coordenador mb-0">COORDENADOR</span>
+        <span class="cargo-badge cargo-especialista mb-0">ESPECIALISTA</span>
+        <span class="cargo-badge cargo-membro mb-0">MEMBRO</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO: MEMBROS DA EQUIPE ORGANIZADOS -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="cor-primaria fw-bold display-6">Hierarquia Completa da Equipe</h2>
+        <p class="text-secondary fs-5">Cada profissional com sua função e nível de responsabilidade definido</p>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        
+        <!-- === DIRETORIA === -->
+        <div class="col-md-4 col-sm-6">
+          <div class="membro-card card-diretor">
+            <span class="status-online"></span>
+            <img src="../imagens/Contratante.png" class="membro-foto" alt="Carlos Henrique">
+            <h4 class="cor-primaria fw-bold mb-1">Carlos Henrique</h4>
+            <span class="cargo-badge cargo-diretor">DIRETOR GERAL</span>
+            <p class="text-secondary small mb-2">Responsável máximo pela estratégia e decisões da empresa. Engenheiro Civil CREA-DF, 20 anos de mercado.</p>
+            <div class="contato-membro">
+              <small><i class="fab fa-whatsapp me-2"></i> (61) 99999-0001</small>
+              <small><i class="fas fa-envelope me-2"></i> carlos@construarte.com.br</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+          <div class="membro-card card-diretor">
+            <span class="status-online"></span>
+            <img src="../imagens/fe.png" class="membro-foto" alt="Ana Carolina">
+            <h4 class="cor-primaria fw-bold mb-1">Ana Carolina</h4>
+            <span class="cargo-badge cargo-diretor">DIRETORA TÉCNICA</span>
+            <p class="text-secondary small mb-2">Comando técnico, qualidade e aprovações. Arquiteta CAU-DF, especialista em gestão de projetos.</p>
+            <div class="contato-membro">
+              <small><i class="fab fa-whatsapp me-2"></i> (61) 99999-0002</small>
+              <small><i class="fas fa-envelope me-2"></i> ana@construarte.com.br</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- === GERÊNCIA === -->
+        <div class="col-md-4 col-sm-6">
+          <div class="membro-card card-gerente">
+            <span class="status-online"></span>
+            <img src="../imagens/fausto.png" class="membro-foto" alt="Roberto Souza">
+            <h4 class="cor-primaria fw-bold mb-1">Roberto Souza</h4>
+            <span class="cargo-badge cargo-gerente">GERENTE COMERCIAL</span>
+            <p class="text-secondary small mb-2">Gestão de vendas, orçamentos e negociação. Mais de 12 anos atendendo clientes e contratos.</p>
+            <div class="contato-membro">
+              <small><i class="fab fa-whatsapp me-2"></i> (61) 99999-0003</small>
+              <small><i class="fas fa-envelope me-2"></i> roberto@construarte.com.br</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+          <div class="membro-card card-gerente">
+            <span class="status-online"></span>
+            <img src="../imagens/g.png" class="membro-foto" alt="Fernanda Lima">
+            <h4 class="cor-primaria fw-bold mb-1">Fernanda Lima</h4>
+            <span class="cargo-badge cargo-gerente">GERENTE DE OBRAS</span>
+            <p class="text-secondary small mb-2">Planejamento, execução e controle de todas as obras. Engenheira responsável por prazos e segurança.</p>
+            <div class="contato-membro">
+              <small><i class="fab fa-whatsapp me-2"></i> (61) 99999-0005</small>
+              <small><i class="fas fa-envelope me-2"></i> fernanda@construarte.com.br</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- === SUPERVISÃO === -->
+        <div class="col-md-4 col-sm-6">
+          <div class="membro-card card-supervisor">
+            <span class="status-online"></span>
+            <img src="../imagens/m.png" class="membro-foto" alt="Mariana Costa">
+            <h4 class="cor-primaria fw-bold mb-1">Mariana Costa</h4>
+            <span class="cargo-badge cargo-supervisor">SUPERVISORA ADMINISTRATIVA</span>
+            <p class="text-secondary small mb-2">Supervisão de atendimento, financeiro e documentos. Organização e qualidade no suporte ao cliente.</p>
+            <div class="contato-membro">
+              <small><i class="fab fa-whatsapp me-2"></i> (61) 99999-0004</small>
+              <small><i class="fas fa-envelope me-2"></i> mariana@construarte.com.br</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+          <div class="membro-card card-supervisor">
+            <span class="status-online"></span>
+            <img src="../imagens/mamaco.png" class="membro-foto" alt="Pedro Henrique">
+            <h4 class="cor-primaria fw-bold mb-1">Pedro Henrique</h4>
+            <span class="cargo-badge cargo-supervisor">SUPERVISOR TÉCNICO</span>
+            <p class="text-secondary small mb-2">Acompanhamento diário das obras, cumprimento de normas e qualidade na execução dos serviços.</p>
+            <div class="contato-membro">
+              <small><i class="fab fa-whatsapp me-2"></i> (61) 99999-0006</small>
+              <small><i class="fas fa-envelope me-2"></i> pedro@construarte.com.br</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- === COORDENAÇÃO === -->
+        <div class="col-md-4 col-sm-6">
+          <div class="membro-card card-coordenador">
+            <span class="status-online"></span>
+            <img src="../imagens/sujo.png" class="membro-foto" alt="Luciana Alves">
+            <h4 class="cor-primaria fw-bold mb-1">Luciana Alves</h4>
+            <span class="cargo-badge cargo-coordenador">COORDENADORA DE PROJETOS</span>
+            <p class="text-secondary small mb-2">Organização de projetos, ligação entre clientes e equipe técnica. Detalhamento e aprovação de plantas.</p>
+            <div class="contato-membro">
+              <small><i class="fab fa-whatsapp me-2"></i> (61) 99999-0007</small>
+              <small><i class="fas fa-envelope me-2"></i> luciana@construarte.com.br</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+          <div class="membro-card card-coordenador">
+            <span class="status-online"></span>
+            <img src="../imagens/bull.png" class="membro-foto" alt="Ricardo Gomes">
+            <h4 class="cor-primaria fw-bold mb-1">Ricardo Gomes</h4>
+            <span class="cargo-badge cargo-coordenador">COORDENADOR DE MATERIAIS</span>
+            <p class="text-secondary small mb-2">Compras, estoque, logística e qualidade dos materiais. Garante entrega e especificações corretas.</p>
+            <div class="contato-membro">
+              <small><i class="fab fa-whatsapp me-2"></i> (61) 99999-0008</small>
+              <small><i class="fas fa-envelope me-2"></i> ricardo@construarte.com.br</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- === ESPECIALISTAS === -->
+        <div class="col-md-4 col-sm-6">
+          <div class="membro-card card-especialista">
+            <span class="status-online"></span>
+            <img src="../imagens/mu2.png" class="membro-foto" alt="Beatriz Santos">
+            <h4 class="cor-primaria fw-bold mb-1">Beatriz Santos</h4>
+            <span class="cargo-badge cargo-especialista">ESPECIALISTA EM ESTRUTURAS</span>
+            <p class="text-secondary small mb-2">Cálculos avançados, dimensionamento e segurança estrutural. Engenheira especialista em concreto armado.</p>
+            <div class="contato-membro">
+              <small><i class="fab fa-whatsapp me-2"></i> (61) 99999-0009</small>
+              <small><i class="fas fa-envelope me-2"></i> beatriz@construarte.com.br</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+          <div class="membro-card card-especialista">
+            <span class="status-online"></span>
+            <img src="../imagens/ronaldo.png" class="membro-foto" alt="Lucas Mendes">
+            <h4 class="cor-primaria fw-bold mb-1">Lucas Mendes</h4>
+            <span class="cargo-badge cargo-especialista">ESPECIALISTA EM INSTALAÇÕES</span>
+            <p class="text-secondary small mb-2">Projetos e execução de instalações elétricas, hidráulicas e sanitárias. Normas técnicas e segurança.</p>
+            <div class="contato-membro">
+              <small><i class="fab fa-whatsapp me-2"></i> (61) 99999-0010</small>
+              <small><i class="fas fa-envelope me-2"></i> lucas@construarte.com.br</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- === MEMBROS (BASE DA HIERARQUIA) === -->
+        <div class="col-md-4 col-sm-6">
+          <div class="membro-card card-membro">
+            <span class="status-online"></span>
+            <img src="../imagens/mu3.png" class="membro-foto" alt="Amanda Vieira">
+            <h4 class="cor-primaria fw-bold mb-1">Amanda Vieira</h4>
+            <span class="cargo-badge cargo-membro">MEMBRO - ARQUITETURA</span>
+            <p class="text-secondary small mb-2">Auxílio em criação de projetos, plantas e detalhamentos. Apoio direto aos coordenadores e especialistas.</p>
+            <div class="contato-membro">
+              <small><i class="fab fa-whatsapp me-2"></i> (61) 99999-0011</small>
+              <small><i class="fas fa-envelope me-2"></i> amanda@construarte.com.br</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+          <div class="membro-card card-membro">
+            <span class="status-online"></span>
+            <img src="../imagens/bebe.png" class="membro-foto" alt="Felipe Costa">
+            <h4 class="cor-primaria fw-bold mb-1">Felipe Costa</h4>
+            <span class="cargo-badge cargo-membro">MEMBRO - ENGENHARIA</span>
+            <p class="text-secondary small mb-2">Acompanhamento de obras, medições, relatórios e suporte técnico. Atuação prática no canteiro de obras.</p>
+            <div class="contato-membro">
+              <small><i class="fab fa-whatsapp me-2"></i> (61) 99999-0012</small>
+              <small><i class="fas fa-envelope me-2"></i> felipe@construarte.com.br</small>
+            </div>
+          </div>
+        </

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConstruArte - Produtos e Serviços</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Estilo Próprio -->
+  <link rel="stylesheet" href="../css/estilo.css">
+  <style>
+    /* CORES PADRÃO - IGUAL DEMAIS PÁGINAS */
+    :root {
+      --cor-primaria: #0a4b78;
+      --cor-secundaria: #f7941e;
+      --texto-escuro: #212529;
+      --texto-claro: #ffffff;
+      --fundo-claro: #f8f9fa;
+      --cor-sucesso: #28a745;
+    }
+
+    .cor-primaria { color: var(--cor-primaria) !important; }
+    .cor-primaria-bg { background-color: var(--cor-primaria) !important; }
+    .cor-secundaria { color: var(--cor-secundaria) !important; }
+    .cor-sucesso { color: var(--cor-sucesso) !important; }
+
+    body {
+      color: var(--texto-escuro) !important;
+      background-color: #ffffff;
+      line-height: 1.7;
+    }
+
+    .text-secondary { color: #495057 !important; }
+
+    /* LOGO - MESMA DA PÁGINA INICIAL E SOBRE NÓS */
+    .logo-constrarte {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none !important;
+    }
+
+    .logo-icone {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--cor-secundaria), #ffb347);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: white;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      transform: rotate(-5deg);
+    }
+
+    .logo-texto {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-nome {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: white;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-slogan {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.85);
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    /* CABEÇALHO - IGUAL AO DA PÁGINA SOBRE NÓS */
+    .secao-cabecalho {
+      background: linear-gradient(rgba(10, 75, 120, 0.9), rgba(10, 75, 120, 0.85)), 
+                  url('https://images.unsplash.com/photo-1504307651254-349af309a66c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      color: white;
+      padding: 6rem 0 4rem;
+      margin-top: 56px;
+    }
+
+    /* ESTILOS DECORADOS COM CARA DE CONSTRUÇÃO */
+    .produto-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      height: 100%;
+      transition: all 0.3s ease;
+      border-left: 4px solid var(--cor-secundaria);
+      position: relative;
+    }
+
+    .produto-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      border-left: 4px solid var(--cor-primaria);
+    }
+
+    .produto-imagem {
+      height: 200px;
+      object-fit: cover;
+      width: 100%;
+      position: relative;
+    }
+
+    /* FAIXA DE SINALIZAÇÃO DE OBRA */
+    .faixa-obras {
+      background: repeating-linear-gradient(
+        45deg,
+        var(--cor-secundaria),
+        var(--cor-secundaria) 10px,
+        #ffffff 10px,
+        #ffffff 20px
+      );
+      height: 8px;
+      width: 100%;
+    }
+
+    .produto-corpo {
+      padding: 1.5rem;
+    }
+
+    .produto-titulo {
+      font-weight: 700;
+      color: var(--cor-primaria);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .produto-descricao {
+      color: #495057;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .lista-itens {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.2rem 0;
+    }
+
+    .lista-itens li {
+      padding: 0.3rem 0;
+      color: #343a40;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .lista-itens li::before {
+      content: "✓";
+      color: var(--cor-sucesso);
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .destaque-badge {
+      background-color: var(--cor-secundaria);
+      color: white;
+      font-weight: 600;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 15px;
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+
+    .icone-categoria {
+      width: 40px;
+      height: 40px;
+      background-color: rgba(10, 75, 120, 0.1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cor-primaria);
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .secao-divisoria {
+      background-color: #f0f2f5;
+      border-top: 2px dashed var(--cor-primaria);
+      border-bottom: 2px dashed var(--cor-primaria);
+      padding: 2rem 0;
+      margin: 2rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de Navegação - IGUAL A TODAS AS OUTRAS PÁGINAS -->
+  <nav class="navbar navbar-expand-lg navbar-dark cor-primaria-bg fixed-top shadow">
+    <div class="container">
+      <!-- MESMA LOGO DECORATIVA -->
+      <a class="logo-constrarte" href="../index.html">
+        <div class="logo-icone">
+          <i class="fas fa-hard-hat"></i>
+        </div>
+        <div class="logo-texto">
+          <span class="logo-nome">ConstruArte</span>
+          <span class="logo-slogan">ENGENHARIA & ARQUITETURA</span>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link fw-medium" href="../index.html">Início</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-medium" href="sobre.html">Sobre Nós</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active fw-medium" href="produtos.html">Produtos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-medium" href="equipe.html">Equipe</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-medium" href="contato.html">Contato</a>
+          </li>
+        </ul>
+
+        <div class="ms-4 d-flex gap-3">
+          <a href="#" class="text-white fs-5"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-white fs-5"><i class="fab fa-linkedin"></i></a>
+          <a href="#" class="text-white fs-5"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cabeçalho da Página - MESMO ESTILO DA PÁGINA SOBRE NÓS -->
+  <section class="secao-cabecalho text-center">
+    <div class="container">
+      <h1 class="display-5 fw-bold mb-3">Nossos Produtos e Serviços</h1>
+      <p class="lead mx-auto" style="max-width: 800px;">
+        Tudo o que você precisa em construção civil, materiais de qualidade e mão de obra especializada. Da fundação ao acabamento, soluções completas para sua obra com garantia e preço justo.
+      </p>
+    </div>
+  </section>
+
+  <!-- SEÇÃO PRINCIPAL: PRODUTOS COM CONTEÚDO BOM, SEM EXAGERO E DECORADO -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="icone-categoria mx-auto">
+          <i class="fas fa-tools"></i>
+        </div>
+        <h2 class="cor-primaria fw-bold display-6">Linha Completa ConstruArte</h2>
+        <p class="text-secondary fs-5">Qualidade, resistência e confiança em cada produto e serviço</p>
+        <div class="faixa-obras w-25 mx-auto mt-3"></div>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- PRODUTO 1: PROJETOS RESIDENCIAIS -->
+        <div class="col-lg-4 col-md-6">
+          <div class="produto-card position-relative">
+            <span class="destaque-badge">MAIS PEDIDO</span>
+            <img src="../imagens/edificio.png" alt="Projetos Residenciais" class="produto-imagem">
+            <div class="faixa-obras"></div>
+            <div class="produto-corpo">
+              <h3 class="produto-titulo">
+                <i class="fas fa-drafting-compass cor-secundaria"></i>
+                Projetos Residenciais
+              </h3>
+              <p class="produto-descricao">Projetos arquitetônicos, estruturais, elétricos e hidráulicos personalizados. Aprovados nos órgãos competentes, otimizados para aproveitar ao máximo seu terreno.</p>
+              <h5 class="cor-primaria fw-bold fs-6 mb-2">O que inclui:</h5>
+              <ul class="lista-itens">
+                <li>Plantas detalhadas e cortes</li>
+                <li>Cálculos técnicos completos</li>
+                <li>Documentação para legalização</li>
+                <li>Orientação durante a obra</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUTO 2: CONSTRUÇÃO E EXECUÇÃO -->
+        <div class="col-lg-4 col-md-6">
+          <div class="produto-card position-relative">
+            <span class="destaque-badge">QUALIDADE TOTAL</span>
+            <img src="../imagens/pp.png" alt="Construção Completa" class="produto-imagem">
+            <div class="faixa-obras"></div>
+            <div class="produto-corpo">
+              <h3 class="produto-titulo">
+                <i class="fas fa-building cor-secundaria"></i>
+                Construção e Execução
+              </h3>
+              <p class="produto-descricao">Obra completa da fundação à entrega das chaves. Equipe própria, materiais certificados, normas ABNT e cronograma cumprido rigorosamente. Segurança e durabilidade garantidas.</p>
+              <h5 class="cor-primaria fw-bold fs-6 mb-2">Etapas:</h5>
+              <ul class="lista-itens">
+                <li>Fundação e estrutura</li>
+                <li>Instalações completas</li>
+                <li>Revestimentos e acabamentos</li>
+                <li>Entrega técnica e garantia</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUTO 3: REFORMAS E AMPLIAÇÕES -->
+        <div class="col-lg-4 col-md-6">
+          <div class="produto-card position-relative">
+            <span class="destaque-badge">RÁPIDO E LIMPO</span>
+            <img src="../imagens/predio.png" alt="Reformas e Ampliações" class="produto-imagem">
+            <div class="faixa-obras"></div>
+            <div class="produto-corpo">
+              <h3 class="produto-titulo">
+                <i class="fas fa-hammer cor-secundaria"></i>
+                Reformas e Ampliações
+              </h3>
+              <p class="produto-descricao">Transformamos e ampliamos seu imóvel com agilidade. Resolvemos infiltrações, trocamos instalações, modernizamos ambientes. Trabalho organizado e sem sujeira.</p>
+              <h5 class="cor-primaria fw-bold fs-6 mb-2">Serviços:</h5>
+              <ul class="lista-itens">
+                <li>Reformas completas ou parciais</li>
+                <li>Correção de problemas estruturais</li>
+                <li>Modernização de fachadas</li>
+                <li>Retirada de entulho</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUTO 4: MATERIAIS DE QUALIDADE -->
+        <div class="col-lg-4 col-md-6">
+          <div class="produto-card position-relative">
+            <span class="destaque-badge">MELHORES MARCAS</span>
+            <img src="../imagens/ct.png" alt="Materiais de Construção" class="produto-imagem">
+            <div class="faixa-obras"></div>
+            <div class="produto-corpo">
+              <h3 class="produto-titulo">
+                <i class="fas fa-boxes cor-secundaria"></i>
+                Materiais de Qualidade
+              </h3>
+              <p class="produto-descricao">Tudo o que você precisa: cimento, aço, tijolos, revestimentos, hidráulicos, elétricos e muito mais. Parceria com os melhores fabricantes, preço de distribuidor e entrega rápida.</p>
+              <h5 class="cor-primaria fw-bold fs-6 mb-2">Linha completa:</h5>
+              <ul class="lista-itens">
+                <li>Estruturais e básicos</li>
+                <li>Acabamentos e revestimentos</li>
+                <li>Instalações elétricas e hidráulicas</li>
+                <li>Tintas e impermeabilizantes</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUTO 5: SERVIÇOS TÉCNICOS -->
+        <div class="col-lg-4 col-md-6">
+          <div class="produto-card position-relative">
+            <span class="destaque-badge">ASSISTÊNCIA</span>
+            <img src="../imagens/fusao de empresa.png" alt="Serviços Técnicos" class="produto-imagem">
+            <div class="faixa-obras"></div>
+            <div class="produto-corpo">
+              <h3 class="produto-titulo">
+                <i class="fas fa-file-contract cor-secundaria"></i>
+                Serviços Técnicos
+              </h3>
+              <p class="produto-descricao">Laudos, vistorias, regularização de obras, aprovação de projetos, consultoria e gerenciamento. Suporte completo para sua obra ficar dentro da lei e das normas.</p>
+              <h5 class="cor-primaria fw-bold fs-6 mb-2">Principais:</h5>
+              <ul class="lista-itens">
+                <li>Laudos e avaliações</li>
+                <li>Legalização e Habite-se</li>
+                <li>Projetos de incêndio</li>
+                <li>Consultoria técnica</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUTO 6: OBRAS COMERCIAIS E INDUSTRIAIS -->
+        <div class="col-lg-4 col-md-6">
+          <div class="produto-card position-relative">
+            <span class="destaque-badge">GRANDES OBRAS</span>
+            <img src="../imagens/empresa.png" alt="Obras Comerciais e Industriais" class="produto-imagem">
+            <div class="faixa-obras"></div>
+            <div class="produto-corpo">
+              <h3 class="produto-titulo">
+                <i class="fas fa-industry cor-secundaria"></i>
+                Obras Comerciais
+              </h3>
+              <p class="produto-descricao">Construção de galpões, lojas, prédios comerciais, indústrias e obras públicas. Estruturas robustas, prazos rigorosos e equipe especializada em grandes projetos.</p>
+              <h5 class="cor-primaria fw-bold fs-6 mb-2">Soluções:</h5>
+              <ul class="lista-itens">
+                <li>Galpões e estruturas metálicas</li>
+                <li>Prédios e lojas comerciais</li>
+                <li>Obras públicas</li>
+                <li>Manutenção predial</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DECORATIVA DE DIVISÃO -->
+  <section class="secao-divisoria text-center">
+    <div class="container">
+      <h3 class="cor-primaria fw-bold mb-2">Qualidade e Confiança em Cada Etapa</h3>
+      <p class="text-secondary mb-0">Mais de 15 anos de mercado, construindo com seriedade e compromisso</p>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DE VANTAGENS - IGUAL PADRÃO DEMAIS PÁGINAS -->
+  <section class="py-4 bg-light">
+    <div class="container">
+      <div class="row text-center">
+        <div class="col-md-4 mb-3 mb-md-0">
+          <i class="fas fa-medal fa-2x cor-secundaria mb-2"></i>
+          <h5 class="cor-primaria fw-bold">Qualidade Certificada</h5>
+          <p class="text-secondary mb-0">Seguimos todas as normas da ABNT</p>
+        </div>
+        <div class="col-md-4 mb-3 mb-md-0">
+          <i class="fas fa-shield-check fa-2x cor-secundaria mb-2"></i>
+          <h5 class="cor-primaria fw-bold">Garantia Estendida</h5>
+          <p class="text-secondary mb-0">5 anos para estrutura e 2 anos para acabamentos</p>
+        </div>
+        <div class="col-md-4">
+          <i class="fas fa-truck fa-2x cor-secundaria mb-2"></i>
+          <h5 class="cor-primaria fw-bold">Entrega Rápida</h5>
+          <p class="text-secondary mb-0">Em todo Distrito Federal e região</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé - IGUALZINHO DAS OUTRAS PÁGINAS -->
+  <footer class="cor-primaria-bg text-white py-4">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-3 mb-md-0">
+          <h5 class="fw-bold">ConstruArte</h5>
+          <p class="text-white-50">Transformando ideias em espaços reais, com qualidade, segurança, transparência e respeito por cada cliente que confia em nosso trabalho. Há mais de 15 anos construindo sonhos e histórias de sucesso em Brasília e região.</p>
+        </div>
+        <div class="col-md-4 mb-3 mb-md-0">
+          <h5 class="fw-bold">Contato</h5>
+          <p class="text-white-50 mb-1">Brasília - DF, Setor Industrial, Quadra 05, Lote 12</p>
+          <p class="text-white-50 mb-1">(61) 99999-1234 | (61) 3333-4567</p>
+          <p class="text-white-50">contato@construarte.com.br</p>
+          <p class="text-white-50">Atendimento: Segunda a Sexta, 8h às 18h</p>
+        </div>
+        <div class="col-md-4">
+          <h5 class="fw-bold">Redes Sociais</h5>
+          <div class="d-flex gap-3 fs-4">
+            <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-white"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="text-white"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="text-white"><i class="fab fa-whatsapp"></i></a>
+          </div>
+          <p class="text-white-50 mt-3">Siga-nos e acompanhe nossas obras e novidades</p>
+        </div>
+      </div>
+      <div class="text-center mt-4 pt-3 border-top border-light">
+        <p class="text-white-50">&copy; 2025 ConstruArte - Todos os direitos reservados | CNPJ: 00.000.000/0001-00</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/script.js"></script>
+</body>
+</html>

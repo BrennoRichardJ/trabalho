@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConstruArte - Início</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Estilo Próprio -->
+  <link rel="stylesheet" href="css/estilo.css">
+  <style>
+    /* CORREÇÕES DE CORES E VISIBILIDADE */
+    :root {
+      --cor-primaria: #0a4b78;
+      --cor-secundaria: #f7941e;
+      --texto-escuro: #212529;
+      --texto-claro: #ffffff;
+      --fundo-claro: #f8f9fa;
+    }
+
+    .cor-primaria { color: var(--cor-primaria) !important; }
+    .cor-primaria-bg { background-color: var(--cor-primaria) !important; }
+    .cor-secundaria { color: var(--cor-secundaria) !important; }
+
+    body {
+      color: var(--texto-escuro) !important;
+      background-color: #ffffff;
+      line-height: 1.7;
+    }
+
+    .text-secondary { color: #495057 !important; }
+
+    .accordion-button {
+      font-weight: 500 !important;
+      font-size: 1.1rem;
+    }
+
+    .carousel-caption {
+      background-color: rgba(0, 0, 0, 0.6) !important;
+      border-radius: 8px;
+      padding: 1.5rem !important;
+      max-width: 700px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+    }
+
+    .card {
+      background-color: #ffffff !important;
+      border: 1px solid #e9ecef !important;
+    }
+
+    .depoimento-texto {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      font-style: italic;
+    }
+
+    .vantagem-item {
+      padding: 1.2rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .vantagem-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    /* ESTILO DA LOGO DECORATIVA */
+    .logo-constrarte {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none !important;
+    }
+
+    .logo-icone {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--cor-secundaria), #ffb347);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: white;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      transform: rotate(-5deg);
+    }
+
+    .logo-texto {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-nome {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: white;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-slogan {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.85);
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    /* SEÇÃO DE BOAS VINDAS */
+    .secao-boas-vindas {
+      background: linear-gradient(to right, #f8f9fa, #ffffff, #f8f9fa);
+      border-bottom: 1px solid #e9ecef;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de Navegação -->
+  <nav class="navbar navbar-expand-lg navbar-dark cor-primaria-bg fixed-top shadow">
+    <div class="container">
+      <!-- LOGO NOVA E DECORATIVA -->
+      <a class="logo-constrarte" href="index.html">
+        <div class="logo-icone">
+          <i class="fas fa-hard-hat"></i>
+        </div>
+        <div class="logo-texto">
+          <span class="logo-nome">ConstruArte</span>
+          <span class="logo-slogan">ENGENHARIA & ARQUITETURA</span>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active fw-medium" href="index.html">Início</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-medium" href="Paginas/sobre.html">Sobre Nós</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-medium" href="Paginas/produtos.html">Produtos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-medium" href="Paginas/equipe.html">Equipe</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-medium" href="Paginas/contato.html">Contato</a>
+          </li>
+        </ul>
+
+        <div class="ms-4 d-flex gap-3">
+          <a href="#" class="text-white fs-5"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-white fs-5"><i class="fab fa-linkedin"></i></a>
+          <a href="#" class="text-white fs-5"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cabeçalho com Carrossel - CONSERTADO COM IMAGENS REAIS -->
+  <header id="carrosselDestaque" class="carousel slide mt-5" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carrosselDestaque" data-bs-slide-to="0" class="active bg-dark" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#carrosselDestaque" data-bs-slide-to="1" class="bg-dark" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#carrosselDestaque" data-bs-slide-to="2" class="bg-dark" aria-label="Slide 3"></button>
+      <button type="button" data-bs-target="#carrosselDestaque" data-bs-slide-to="3" class="bg-dark" aria-label="Slide 4"></button>
+    </div>
+
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="../V code/imagens/ap.png" class="d-block w-100" alt="Projetos Residenciais de Alto Padrão" style="height: 85vh; object-fit: cover;">
+        <div class="carousel-caption d-md-block text-center">
+          <h2 class="fw-bold text-white">Projetos Residenciais</h2>
+          <p class="text-white mb-0">Casas e edifícios modernos com qualidade superior</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="../V code/imagens/cas.png" class="d-block w-100" alt="Obras Comerciais e Industriais" style="height: 85vh; object-fit: cover;">
+        <div class="carousel-caption d-md-block text-center">
+          <h2 class="fw-bold text-white">Obras Comerciais</h2>
+          <p class="text-white mb-0">Espaços funcionais e estruturas imponentes para seu negócio</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="../V code/imagens/edificio.png" class="d-block w-100" alt="Arquitetura e Planejamento Personalizado" style="height: 85vh; object-fit: cover;">
+        <div class="carousel-caption d-md-block text-center">
+          <h2 class="fw-bold text-white">Arquitetura Inovadora</h2>
+          <p class="text-white mb-0">Projetos únicos que aliam beleza e funcionalidade</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="../V code/imagens/fachada.png" class="d-block w-100" alt="Acabamento e Qualidade Superior" style="height: 85vh; object-fit: cover;">
+        <div class="carousel-caption d-md-block text-center">
+          <h2 class="fw-bold text-white">Qualidade Garantida</h2>
+          <p class="text-white mb-0">Acabamento impecável e durabilidade em cada detalhe</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carrosselDestaque" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+      <span class="visually-hidden">Anterior</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carrosselDestaque" data-bs-slide="next">
+      <span class="carousel-control-prev-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+      <span class="visually-hidden">Próximo</span>
+    </button>
+  </header>
+
+  <!-- ✅ BOAS-VINDAS AGORA AQUI, EMBAIXO DO CARROSSEL ✅ -->
+  <section class="secao-boas-vindas py-5">
+    <div class="container text-center">
+      <h1 class="cor-primaria fw-bold display-5 mb-3">Bem-vindo à ConstruArte</h1>
+      <p class="fs-5 text-secondary mx-auto" style="max-width: 900px;">
+        Há mais de 15 anos transformando ideias em espaços reais, com qualidade, segurança e dedicação em cada detalhe. 
+        Somos referência em construção civil e arquitetura no Distrito Federal e região, entregando projetos que superam 
+        expectativas e valorizam o seu patrimônio. Nossa missão é construir não apenas obras, mas sim histórias de sucesso e confiança.
+      </p>
+    </div>
+  </section>
+
+  <!-- Seção: Diferenciais / Vantagens AMPLIADA -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="cor-primaria fw-bold display-6">Por que escolher a ConstruArte?</h2>
+        <p class="text-secondary fs-5">Mais de 15 anos transformando sonhos em realidade e construindo histórias de sucesso</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm vantagem-item">
+            <div class="card-body text-center p-4">
+              <i class="fas fa-award fa-3x cor-primaria mb-3"></i>
+              <h5 class="card-title fw-bold">Qualidade Garantida e Certificada</h5>
+              <p class="card-text text-secondary">Seguimos rigorosamente todas as normas técnicas da ABNT e legislações vigentes. Utilizamos apenas materiais de marcas reconhecidas e certificadas no mercado, garantindo durabilidade, resistência e segurança total em cada etapa da obra. Nossa qualidade é verificada em todas as fases, do projeto ao acabamento final.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm vantagem-item">
+            <div class="card-body text-center p-4">
+              <i class="fas fa-clock fa-3x cor-primaria mb-3"></i>
+              <h5 class="card-title fw-bold">Compromisso Absoluto com Prazos</h5>
+              <p class="card-text text-secondary">Planejamos cada detalhe da obra com cronogramas detalhados e realistas. Nossa gestão é eficiente, o que nos permite entregar sempre no prazo combinado em contrato, sem atrasos, sem surpresas e sem comprometer a qualidade. Você acompanha cada passo e sabe exatamente quando receberá sua obra pronta.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm vantagem-item">
+            <div class="card-body text-center p-4">
+              <i class="fas fa-handshake fa-3x cor-primaria mb-3"></i>
+              <h5 class="card-title fw-bold">Atendimento Próximo e Transparente</h5>
+              <p class="card-text text-secondary">Estamos com você do primeiro contato até muito depois da entrega. Nossa comunicação é clara, honesta e acessível. Explicamos tudo em detalhes, sem termos técnicos complicados, e mantemos você informado de cada decisão e custo. Sua confiança é o nosso bem maior.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm vantagem-item">
+            <div class="card-body text-center p-4">
+              <i class="fas fa-shield-alt fa-3x cor-primaria mb-3"></i>
+              <h5 class="card-title fw-bold">Segurança em Primeiro Lugar</h5>
+              <p class="card-text text-secondary">Temos política rigorosa de segurança do trabalho. Todos os nossos colaboradores são treinados e utilizam EPIs adequados. Nossa empresa segue todas as normas regulamentadoras, garantindo um ambiente seguro para nossa equipe, para você e para todos que circulam pela obra. Segurança não é negociável para nós.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm vantagem-item">
+            <div class="card-body text-center p-4">
+              <i class="fas fa-file-contract fa-3x cor-primaria mb-3"></i>
+              <h5 class="card-title fw-bold">Contratos Claros e Sem Surpresas</h5>
+              <p class="card-text text-secondary">Todos os nossos contratos são detalhados, com descrição completa de serviços, materiais, valores, formas de pagamento e prazos. Não trabalhamos com valores escondidos ou alterações arbitrárias. Tudo o que é acordado está escrito, garantindo total segurança jurídica e financeira para o cliente.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm vantagem-item">
+            <div class="card-body text-center p-4">
+              <i class="fas fa-tools fa-3x cor-primaria mb-3"></i>
+              <h5 class="card-title fw-bold">Equipe Própria e Especializada</h5>
+              <p class="card-text text-secondary">Diferente de muitas empresas, temos nossa própria equipe técnica: engenheiros, arquitetos, mestres de obras, pedreiros, eletricistas, encanadores e acabadores. Todos são contratados, treinados e supervisionados diretamente por nós. Isso garante controle total da qualidade e agilidade na execução dos serviços.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 offset-md-2">
+          <div class="card h-100 shadow-sm vantagem-item">
+            <div class="card-body text-center p-4">
+              <i class="fas fa-leaf fa-3x cor-primaria mb-3"></i>
+              <h5 class="card-title fw-bold">Sustentabilidade e Responsabilidade</h5>
+              <p class="card-text text-secondary">Preocupamo-nos com o meio ambiente. Trabalhamos com técnicas que reduzem desperdícios, reaproveitamento de materiais e descarte correto de resíduos. Buscamos sempre soluções sustentáveis, como captação de água, iluminação natural e materiais ecológicos, contribuindo para um futuro melhor e para a economia do cliente.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm vantagem-item">
+            <div class="card-body text-center p-4">
+              <i class="fas fa-headset fa-3x cor-primaria mb-3"></i>
+              <h5 class="card-title fw-bold">Suporte e Garantia Estendida</h5>
+              <p class="card-text text-secondary">Oferecemos garantia de 5 anos para estrutura e 2 anos para acabamentos, instalações e serviços gerais, conforme prevê o Código Civil, mas com um diferencial: nossa garantia é real e efetiva. Se aparecer qualquer problema relacionado à execução ou aos materiais que fornecemos, resolvemos rapidamente, sem burocracia e sem custo adicional para você. Além disso, temos seguro de responsabilidade civil e todas as certidões negativas em dia.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção: Acordeon 1 -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center cor-primaria fw-bold mb-4">Nossa Forma de Trabalhar</h2>
+      <div class="accordion" id="acordeonServicos">
+        
+        <div class="accordion-item shadow-sm mb-2 border-0">
+          <h3 class="accordion-header">
+            <button class="accordion-button cor-primaria-bg text-white rounded fw-medium" type="button" data-bs-toggle="collapse" data-bs-target="#servico1">
+              O que construímos e como funcionam nossos projetos?
+            </button>
+          </h3>
+          <div id="servico1" class="accordion-collapse collapse show" data-bs-parent="#acordeonServicos">
+            <div class="accordion-body bg-white rounded-bottom text-dark">
+              Trabalhamos com projetos residenciais, comerciais, industriais, reformas, ampliações e serviços de arquitetura em geral. Desde uma pequena adaptação ou reforma de banheiro até grandes empreendimentos e condomínios, nossa equipe está preparada para entregar o melhor resultado. Nosso processo começa com uma reunião detalhada para entender exatamente o que você precisa, desejos, orçamento e expectativas. Depois, desenvolvemos o projeto técnico, aprovamos com você, executamos com rigor e entregamos tudo pronto, legalizado e documentado. Toda a burocracia com prefeitura, CREA e órgãos competentes é resolvida por nós.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item shadow-sm border-0">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed cor-primaria-bg text-white rounded fw-medium" type="button" data-bs-toggle="collapse" data-bs-target="#servico2">
+              Quais as vantagens reais de contratar a ConstruArte?
+            </button>
+          </h3>
+          <div id="servico2" class="accordion-collapse collapse" data-bs-parent="#acordeonServicos">
+            <div class="accordion-body bg-white rounded-bottom text-dark">
+              Você tem tranquilidade total, pois cuidamos de todo o processo: projeto, execução, compra de materiais, contratação de mão de obra, fiscalização, segurança e todas as burocracias legais. Temos engenheiros e arquitetos próprios, garantia escrita e formalizada de 5 anos em todas as obras, suporte técnico permanente e um atendimento que acompanha você do início ao fim. Ao contratar a ConstruArte, você não contrata apenas uma obra, mas sim uma parceria de confiança, qualidade e segurança para o seu patrimônio. Nossa taxa de satisfação é superior a 98% e mais de 70% dos nossos clientes voltam a nos contratar ou indicam para amigos e familiares.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção: Depoimentos - COM NOME, IDADE, TEMPO E FALA EXTENSA -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <h2 class="text-center cor-primaria fw-bold mb-5">O que nossos clientes dizem sobre nós</h2>
+      <p class="text-center text-secondary mb-5 fs-5">Histórias reais de pessoas que confiaram em nosso trabalho e tiveram resultados incríveis</p>
+      
+      <div id="carrosselDepoimentos" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          
+          <div class="carousel-item active">
+            <div class="row justify-content-center">
+              <div class="col-md-10 col-lg-8">
+                <div class="card shadow text-center p-5">
+                  <img src="imagens/40.jpg" class="rounded-circle mx-auto mb-4" alt="Cliente Carlos Alberto" width="110" height="110" style="object-fit: cover;">
+                  <h4 class="cor-primaria fw-bold mb-1">Carlos Alberto Silva</h4>
+                  <p class="text-secondary mb-2"><strong>48 anos | Cliente há 7 anos</strong></p>
+                  <p class="text-secondary mb-3">Residência em Brasília - DF</p>
+                  <p class="depoimento-texto text-dark mb-0">"Conheci a ConstruArte em 2018 quando decidi construir minha casa própria. Hoje, 7 anos depois, não me arrependo nem um segundo da escolha que fiz. Eles foram impecáveis em tudo: desde o primeiro atendimento, onde me explicaram tudo com muita paciência, passando pelo projeto personalizado que ficou exatamente do jeito que eu e minha família sonhávamos, até a entrega final com todos os detalhes perfeitos. Cumpriram o prazo rigorosamente, o orçamento foi seguido à risca sem nenhum valor extra e a qualidade do material e da mão de obra é visível em cada canto da minha casa. O que mais me impressionou foi a transparência e a honestidade: sempre me mantiveram informado, pediam minha aprovação em tudo e resolveram rapidinho qualquer dúvida que surgia. Depois dessa experiênci
